@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
+import Reports from './pages/Reports'
 
 function App() {
   return (
@@ -8,10 +9,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/reports" element={<Reports />} />
       </Routes>
-      <div className="footer">
-        <p>Made with ❤️ by <a href="#" target="_blank">StreetFix Team</a></p>
-      </div>
     </>
   )
 }

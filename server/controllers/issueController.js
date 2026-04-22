@@ -1,8 +1,10 @@
 import Issue from "../models/issueModel.js";
+import userModel from "../models/userModel.js";
 
 export const createIssue = async (req, res) => {
     try {
-        const { type, title, description, lat, lng, address, urgency, userId } = req.body;
+        const { type, title, description, lat, lng, address, urgency } = req.body;
+        const userId = req.userId || req.body.userId; // Get from middleware or body
         const imageUrl = req.file ? `/uploads/${req.file.filename}` : null;
 
         const newIssue = new Issue({
@@ -11,8 +13,8 @@ export const createIssue = async (req, res) => {
             title,
             description,
             location: {
-                lat,
-                lng,
+                lat: Number(lat),
+                lng: Number(lng),
                 address
             },
             imageUrl,
@@ -31,7 +33,7 @@ export const createIssue = async (req, res) => {
 
 export const getAllIssues = async (req, res) => {
     try {
-        const issues = await Issue.find().sort({ createdAt: -1 }).populate('userId', 'name');
+        const issues = await Issue.find().sort({ createdAt: -1 }).populate({ path: 'userId', select: 'name', model: userModel });
         res.json({ success: true, issues });
     } catch (error) {
         res.json({ success: false, message: error.message });
